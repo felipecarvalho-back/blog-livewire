@@ -1,58 +1,128 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# ✍️ DevBlog — Plataforma de Artigos com Laravel 13, Livewire 4 & Flux UI
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Plataforma web moderna de blog e publicações técnicas (**DevBlog**) voltada para o compartilhamento de artigos, tutoriais e boas práticas da comunidade **PHP & Laravel**.
 
-## About Laravel
+Desenvolvida com **Laravel 13**, componentes single-file do **Livewire 4** (`pages::`) e a biblioteca oficial de interface **Livewire Flux UI**, a aplicação entrega navegação fluida estilo SPA (`wire:navigate`), suporte completo a *Dark Mode* e um estúdio interativo de criação de artigos com pré-visualização em tempo real.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## ✨ Funcionalidades Principais
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 📰 Feed Editorial & Leitura (`pages::home`)
+- **Hero Section & Destaque da Semana:** Apresentação automática do artigo publicado mais recente em layout de destaque (*Featured Post*), acompanhado de grade responsiva para as demais publicações (`Últimas Publicações`).
+- **Metadados Inteligentes:** Cálculo automático do tempo estimado de leitura (~200 palavras por minuto), exibição de *badges* de tags, data formatada e avatar dinâmico do autor.
+- **Listagem Filtrada por Status:** Apenas artigos com status `publicado` são exibidos no feed público, utilizando *Eager Loading* do autor (`Postagem::with('user')`).
 
-## Learning Laravel
+### 🎨 Estúdio de Criação de Publicações (`pages::create-post`)
+- **Editor Estruturado em Duas Colunas:**
+  - Campo de título e editor de conteúdo com contagem de palavras em tempo real.
+  - Configurações laterais de status (`publicado` visível no feed ou `rascunho` privado) e seleção de categoria técnica (*Laravel*, *PHP Moderno*, *Livewire & Flux*, *Tailwind CSS*, *Banco de Dados & Eloquent*, *DevOps & Deploy*, *Dicas & Boas Práticas*).
+- **Preview Reativo de Capa & Tags:** Pré-visualização imediata da imagem de capa informada via URL (com fallback automático para imagem padrão) e parser dinâmico de tags separadas por vírgula (`#tags`).
+- **Modal de Pré-visualização (`flux:modal`):** Permite inspecionar exatamente como o artigo será renderizado para os leitores antes de publicar ou salvar como rascunho.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 🔐 Autenticação & Navegação SPA
+- **Cadastro e Login Reativos (`pages::register` e `pages::login`):** Validações em português em tempo real, visualização de senha nos inputs Flux, opção *"Lembrar-me"*, aceite de termos e encerramento seguro de sessão (`LogoutController`).
+- **Experiência Single-Page Application:** Transições instantâneas entre páginas sem recarregamento completo do navegador utilizando `Route::livewire()` e `wire:navigate`.
+- **Modelagem com Soft Deletes:** Estrutura de banco preparada para usuários (`users`), artigos (`postagens` com coluna `tags` em JSON e enum `rascunho`/`publicado`) e comentários (`comentarios`), ambos com exclusão lógica (`SoftDeletes`) e chaves estrangeiras em cascata.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## 🛠️ Stack Tecnológica
 
-## Agentic Development
+| Camada | Tecnologias e Versões |
+| :--- | :--- |
+| **Linguagem** | PHP `^8.3` |
+| **Framework Backend** | Laravel Framework `^13.8` |
+| **Full-Stack Reativo** | Livewire `^4.3` (Single-File Components `resources/views/pages/⚡*.blade.php`) |
+| **Design System & UI** | Livewire Flux UI `^2.15` (`livewire/flux`) + Suporte Dark/Light Mode |
+| **Estilização & Build** | Tailwind CSS `^4.0.0` (`@tailwindcss/vite ^4.0.0`) + Vite `^8.0.0` |
+| **Banco de Dados** | SQLite (padrão) / MySQL via Eloquent ORM |
+| **Testes & Qualidade** | PHPUnit `^12.5.12`, Laravel Pint `^1.27`, Laravel Pail `^1.2.5` |
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+---
 
-```bash
-composer require laravel/boost --dev
+## 📂 Estrutura do Projeto
 
-php artisan boost:install
+```text
+blog-livewire/
+├── app/
+│   ├── Http/
+│   │   └── Controllers/
+│   │       └── Auth/
+│   │           └── LogoutController.php  # Encerramento de sessão autenticada
+│   ├── Models/
+│   │   ├── User.php                      # Usuário autor com relacionamentos Eloquent
+│   │   ├── Postagem.php                  # Artigos (cast JSON de tags, status e SoftDeletes)
+│   │   └── Comentario.php                # Comentários vinculados às postagens (SoftDeletes)
+│   └── Providers/
+│       └── AppServiceProvider.php
+├── database/
+│   ├── migrations/
+│   │   ├── 0001_01_01_000000_create_users_table.php
+│   │   ├── 2026_07_04_023629_create_postagens_table.php
+│   │   └── 2026_07_04_023632_create_comentarios_table.php
+│   └── seeders/
+│       └── DatabaseSeeder.php            # Cria usuário inicial de teste
+├── resources/
+│   └── views/
+│       ├── components/
+│       │   └── nav.blade.php             # Barra de navegação superior construída com Flux UI
+│       ├── layouts/                      # Layout base da aplicação
+│       └── pages/                        # Componentes Single-File do Livewire 4
+│           ├── ⚡home.blade.php          # Feed principal, destaque da semana e grid de posts
+│           ├── ⚡create-post.blade.php   # Estúdio de criação de artigos e modal de preview
+│           ├── ⚡login.blade.php         # Tela de login com validação reativa
+│           └── ⚡register.blade.php      # Tela de cadastro de novos autores
+├── routes/
+│   └── web.php                           # Definição das rotas Route::livewire(...) e logout
+├── composer.json
+└── package.json
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
+## 🚀 Instalação e Execução Local
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Pré-requisitos
+- **PHP 8.3+** (com extensão `pdo_sqlite` ou driver do seu SGBD habilitado)
+- **Composer**
+- **Node.js & NPM**
 
-## Code of Conduct
+### Passo a passo
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+1. **Clone o repositório:**
+   ```bash
+   git clone https://github.com/felipecarvalho-back/blog-livewire.git
+   cd blog-livewire
+   ```
 
-## Security Vulnerabilities
+2. **Execute o script automatizado de setup:**
+   *(Instala pacotes Composer e NPM, cria o `.env`, gera a `APP_KEY`, executa as migrations e compila os assets do Vite)*
+   ```bash
+   composer setup
+   ```
+   > Caso utilize SQLite e o arquivo ainda não exista, crie-o antes da migração com `touch database/database.sqlite` (Linux/macOS) ou `New-Item database/database.sqlite` (PowerShell) e rode `php artisan migrate --seed`.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+3. **Inicie o ambiente de desenvolvimento:**
+   *(Sobe o servidor PHP, worker de filas e Vite HMR em paralelo)*
+   ```bash
+   composer dev
+   ```
 
-## License
+4. Acesse no navegador: `http://localhost:8000`
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+## 🧪 Executando os Testes
+
+Para rodar os testes automatizados com **PHPUnit 12**:
+
+```bash
+composer test
+```
+
+---
+
+## 👨‍💻 Autor
+
+Desenvolvido por **Felipe Oropeza** — [@felipecarvalho-back](https://github.com/felipecarvalho-back)
